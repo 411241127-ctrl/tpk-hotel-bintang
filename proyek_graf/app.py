@@ -11,7 +11,7 @@ st.set_page_config(
 # 1. Baca data bersih CSV dari kelompok
 @st.cache_data
 def load_data():
-    return pd.read_csv("tpk_hotel_bintang_clean.csv")
+   return pd.read_csv("proyek_graf/tpk_hotel_bintang_clean.csv")
 
 df = load_data()
 

@@ -86,6 +86,35 @@ with c_right:
     st.pyplot(fig2)
 
 # 6. Baris Grafik 2: Bar Chart & Boxplot
+st.divider()
+
+# 6b. Grafik 5: Scatter Plot Perbandingan 2025 vs 2026 (Jan–Okt)
+st.subheader("Hubungan Rata-Rata TPK Jan–Okt: 2025 vs 2026 per Provinsi")
+df_jan_okt = df[
+    (df['bulan_angka'] <= 10) &
+    (df['tahun'].isin([2025, 2026])) &
+    (df['provinsi'].isin(pilih_prov))
+]
+pivot_tpk = df_jan_okt.pivot_table(
+    index='provinsi',
+    columns='tahun',
+    values='tpk_persen',
+    aggfunc='mean'
+).dropna()
+
+if 2025 in pivot_tpk.columns and 2026 in pivot_tpk.columns and not pivot_tpk.empty:
+    fig5, ax5 = plt.subplots(figsize=(9, 5))
+    ax5.scatter(pivot_tpk[2025], pivot_tpk[2026], alpha=0.8, s=50, color='#3182ce')
+    min_val = min(pivot_tpk[2025].min(), pivot_tpk[2026].min()) - 2
+    max_val = max(pivot_tpk[2025].max(), pivot_tpk[2026].max()) + 2
+    ax5.plot([min_val, max_val], [min_val, max_val], color='red', linestyle='--', linewidth=1.2, label='Garis Kesetaraan (2025 = 2026)')
+    ax5.set_xlabel("Rata-Rata TPK Jan–Okt 2025 (%)")
+    ax5.set_ylabel("Rata-Rata TPK Jan–Okt 2026 (%)")
+    ax5.grid(True, linestyle='--', alpha=0.5)
+    ax5.legend()
+    st.pyplot(fig5)
+else:
+    st.info("Data tahun 2025 dan 2026 belum lengkap untuk provinsi yang dipilih.")
 c_left2, c_right2 = st.columns(2)
 
 with c_left2:
